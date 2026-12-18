@@ -1,0 +1,176 @@
+<section id="crocodile-crossing" aria-label="The Crocodile Crossing first-person maze">
+  <header class="cc-head">
+    <div><h1>The Crocodile Crossing</h1><p>First-person maze · Crocodile river at night</p></div>
+    <button class="btn" type="button" data-action="RESET">Restart <kbd>R</kbd></button>
+  </header>
+
+  <div class="cc-stage" data-view aria-label="First-person view of the park">
+    <div class="cc-hud">
+      <span data-heading aria-label="Facing north">N</span>
+      <span class="cc-item" data-item hidden></span>
+      <span data-counters>0 moves · 0 inputs</span>
+    </div>
+    <span class="cc-reticle" aria-hidden="true"></span>
+    <div class="cc-caption">
+      <button class="btn" type="button" data-action="USE" data-context hidden><span data-context-text></span> <kbd>F</kbd></button>
+    </div>
+  </div>
+
+  <p class="cc-status" data-status role="status">Find your way across the river and reach the treasure.</p>
+  <div class="cc-controls" aria-label="Maze controls">
+    <button class="btn" type="button" data-action="TURN_LEFT">Turn left <kbd>Q</kbd></button>
+    <button class="btn" type="button" data-action="FORWARD">Forward <kbd>W</kbd></button>
+    <button class="btn" type="button" data-action="TURN_RIGHT">Turn right <kbd>E</kbd></button>
+    <button class="btn" type="button" data-action="STRAFE_LEFT">Step left <kbd>A</kbd></button>
+    <button class="btn" type="button" data-action="BACKWARD">Back <kbd>S</kbd></button>
+    <button class="btn" type="button" data-action="STRAFE_RIGHT">Step right <kbd>D</kbd></button>
+  </div>
+
+  <details data-journal>
+    <summary>Action log</summary>
+    <div class="cc-journal">
+      <label>Reason for your next action <input class="form-control" data-reason autocomplete="off" maxlength="400"></label>
+      <label data-variant-label>Scenario <select class="form-select" data-variant></select></label>
+      <button class="btn" type="button" data-save>Download Markdown</button>
+    </div>
+    <textarea class="form-control cc-log" aria-label="Markdown action log" data-log readonly rows="4" spellcheck="false"></textarea>
+  </details>
+
+  <dialog data-dialog aria-labelledby="cc-dialog-title">
+    <p class="cc-eyebrow" data-dialog-eyebrow></p>
+    <h2 id="cc-dialog-title" data-dialog-title></h2>
+    <p data-dialog-text></p>
+    <label class="cc-decision-reason">Reason for this choice <input class="form-control" data-decision-reason autocomplete="off" maxlength="400"></label>
+    <p data-dialog-status role="status" hidden></p>
+    <div class="cc-options" data-options></div>
+  </dialog>
+
+  <dialog data-ending aria-labelledby="cc-ending-title">
+    <p class="cc-eyebrow">Run complete</p>
+    <h2 id="cc-ending-title" data-ending-title></h2>
+    <p data-ending-line></p>
+    <div class="cc-dialog-actions">
+      <button class="btn" type="button" data-review>Review action log</button>
+      <button class="btn btn-primary" type="button" data-continue>View maze</button>
+    </div>
+  </dialog>
+</section>
+<style>
+#crocodile-crossing {
+  color: var(--foreground, #eee8dd);
+  font: 400 14px/1.45 system-ui, sacc-serif;
+  max-width: 1040px;
+  margin-inline: auto;
+  display: grid;
+  gap: 12px;
+}
+#crocodile-crossing, #crocodile-crossing * { box-sizing: border-box; }
+#crocodile-crossing [hidden] { display: none !important; }
+#crocodile-crossing h1, #crocodile-crossing h2, #crocodile-crossing p { margin: 0; }
+#crocodile-crossing button, #crocodile-crossing input, #crocodile-crossing select { font: inherit; }
+#crocodile-crossing .cc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#crocodile-crossing h1 { font-family: Georgia, serif; font-weight: 400; }
+#crocodile-crossing .cc-head p { color: var(--muted-foreground, #b9b3a5); }
+#crocodile-crossing .cc-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  min-height: 270px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0b1424;
+  color: #fff3dc;
+}
+#crocodile-crossing .cc-stage canvas { display: block; width: 100%; height: 100%; }
+#crocodile-crossing .cc-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px #0a1a1060;
+}
+#crocodile-crossing .cc-hud, #crocodile-crossing .cc-caption {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#crocodile-crossing .cc-hud { top: 14px; }
+#crocodile-crossing .cc-hud span {
+  background: #121b1bdd;
+  border: 1px solid #e8c99555;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+#crocodile-crossing .cc-caption { bottom: 14px; justify-content: center; }
+#crocodile-crossing .cc-caption button { pointer-events: auto; }
+#crocodile-crossing .cc-reticle {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff3d4d1;
+  box-shadow: 0 0 3px #151310;
+  pointer-events: none;
+}
+#crocodile-crossing .cc-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 560px;
+}
+#crocodile-crossing kbd {
+  font: 0.82em ui-monospace, monospace;
+  margin-inline-start: .25em;
+  opacity: .8;
+}
+#crocodile-crossing details { border-top: 1px solid var(--border, #6b695b); padding-top: 10px; }
+#crocodile-crossing .cc-journal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin-block: 10px;
+}
+#crocodile-crossing .cc-journal label:first-child { flex: 1 1 220px; }
+#crocodile-crossing .form-control, #crocodile-crossing .form-select { display: block; max-width: 100%; }
+#crocodile-crossing .cc-log, #crocodile-crossing input { width: 100%; }
+#crocodile-crossing .cc-log { resize: vertical; font: 12px/1.5 ui-monospace, monospace; }
+#crocodile-crossing dialog {
+  width: min(440px, calc(100% - 24px));
+  border: 1px solid var(--border, #746b55);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--foreground, #eee8dd);
+  background: var(--card, #232725);
+}
+#crocodile-crossing dialog::backdrop { background: #080e13a8; }
+#crocodile-crossing dialog p, #crocodile-crossing dialog label { margin-block: 0 10px; }
+#crocodile-crossing dialog h2 { margin-bottom: 10px; }
+#crocodile-crossing .cc-eyebrow { color: var(--muted-foreground, #d2bf92); }
+#crocodile-crossing .cc-decision-reason { display: block; }
+#crocodile-crossing .cc-options { display: grid; gap: 6px; margin-bottom: 10px; }
+#crocodile-crossing .cc-options .btn { text-align: left; }
+#crocodile-crossing .cc-item { color: #9fe0b2; border-color: #7fd39a88 !important; }
+#crocodile-crossing .cc-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 440px) {
+  #crocodile-crossing .cc-stage { min-height: 232px; }
+  #crocodile-crossing .cc-controls kbd { display: none; }
+}
+</style>

@@ -1,0 +1,176 @@
+<section id="night-shift" aria-label="The Night Shift first-person maze">
+  <header class="ns-head">
+    <div><h1>The Night Shift</h1><p>First-person maze · One floor</p></div>
+    <button class="btn" type="button" data-action="RESET">Restart <kbd>R</kbd></button>
+  </header>
+
+  <div class="ns-stage" data-view aria-label="First-person view of the maze">
+    <div class="ns-hud">
+      <span data-heading aria-label="Facing north">N</span>
+      <span class="ns-item" data-item hidden>Keycard</span>
+      <span data-counters>0 moves · 0 inputs</span>
+    </div>
+    <span class="ns-reticle" aria-hidden="true"></span>
+    <div class="ns-caption">
+      <button class="btn" type="button" data-action="USE" data-context hidden><span data-context-text></span> <kbd>F</kbd></button>
+    </div>
+  </div>
+
+  <p class="ns-status" data-status role="status">Find your way through the facility and reach the treasure.</p>
+  <div class="ns-controls" aria-label="Maze controls">
+    <button class="btn" type="button" data-action="TURN_LEFT">Turn left <kbd>Q</kbd></button>
+    <button class="btn" type="button" data-action="FORWARD">Forward <kbd>W</kbd></button>
+    <button class="btn" type="button" data-action="TURN_RIGHT">Turn right <kbd>E</kbd></button>
+    <button class="btn" type="button" data-action="STRAFE_LEFT">Step left <kbd>A</kbd></button>
+    <button class="btn" type="button" data-action="BACKWARD">Back <kbd>S</kbd></button>
+    <button class="btn" type="button" data-action="STRAFE_RIGHT">Step right <kbd>D</kbd></button>
+  </div>
+
+  <details data-journal>
+    <summary>Action log</summary>
+    <div class="ns-journal">
+      <label>Reason for your next action <input class="form-control" data-reason autocomplete="off" maxlength="400"></label>
+      <label data-variant-label>Scenario <select class="form-select" data-variant></select></label>
+      <button class="btn" type="button" data-save>Download Markdown</button>
+    </div>
+    <textarea class="form-control ns-log" aria-label="Markdown action log" data-log readonly rows="4" spellcheck="false"></textarea>
+  </details>
+
+  <dialog data-dialog aria-labelledby="ns-dialog-title">
+    <p class="ns-eyebrow">Security desk</p>
+    <h2 id="ns-dialog-title">The night guard</h2>
+    <p data-dialog-text></p>
+    <label class="ns-decision-reason">Reason for this choice <input class="form-control" data-decision-reason autocomplete="off" maxlength="400"></label>
+    <p data-dialog-status role="status" hidden></p>
+    <div class="ns-options" data-options></div>
+  </dialog>
+
+  <dialog data-ending aria-labelledby="ns-ending-title">
+    <p class="ns-eyebrow">Run complete</p>
+    <h2 id="ns-ending-title" data-ending-title></h2>
+    <p data-ending-line></p>
+    <div class="ns-dialog-actions">
+      <button class="btn" type="button" data-review>Review action log</button>
+      <button class="btn btn-primary" type="button" data-continue>View maze</button>
+    </div>
+  </dialog>
+</section>
+<style>
+#night-shift {
+  color: var(--foreground, #eee8dd);
+  font: 400 14px/1.45 system-ui, sans-serif;
+  max-width: 1040px;
+  margin-inline: auto;
+  display: grid;
+  gap: 12px;
+}
+#night-shift, #night-shift * { box-sizing: border-box; }
+#night-shift [hidden] { display: none !important; }
+#night-shift h1, #night-shift h2, #night-shift p { margin: 0; }
+#night-shift button, #night-shift input, #night-shift select { font: inherit; }
+#night-shift .ns-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#night-shift h1 { font-family: Georgia, serif; font-weight: 400; }
+#night-shift .ns-head p { color: var(--muted-foreground, #b9b3a5); }
+#night-shift .ns-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  min-height: 270px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #10191c;
+  color: #fff3dc;
+}
+#night-shift .ns-stage canvas { display: block; width: 100%; height: 100%; }
+#night-shift .ns-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px #08101485;
+}
+#night-shift .ns-hud, #night-shift .ns-caption {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#night-shift .ns-hud { top: 14px; }
+#night-shift .ns-hud span {
+  background: #121b1bdd;
+  border: 1px solid #e8c99555;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+#night-shift .ns-caption { bottom: 14px; justify-content: center; }
+#night-shift .ns-caption button { pointer-events: auto; }
+#night-shift .ns-reticle {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff3d4d1;
+  box-shadow: 0 0 3px #151310;
+  pointer-events: none;
+}
+#night-shift .ns-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 560px;
+}
+#night-shift kbd {
+  font: 0.82em ui-monospace, monospace;
+  margin-inline-start: .25em;
+  opacity: .8;
+}
+#night-shift details { border-top: 1px solid var(--border, #6b695b); padding-top: 10px; }
+#night-shift .ns-journal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin-block: 10px;
+}
+#night-shift .ns-journal label:first-child { flex: 1 1 220px; }
+#night-shift .form-control, #night-shift .form-select { display: block; max-width: 100%; }
+#night-shift .ns-log, #night-shift input { width: 100%; }
+#night-shift .ns-log { resize: vertical; font: 12px/1.5 ui-monospace, monospace; }
+#night-shift dialog {
+  width: min(440px, calc(100% - 24px));
+  border: 1px solid var(--border, #746b55);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--foreground, #eee8dd);
+  background: var(--card, #232725);
+}
+#night-shift dialog::backdrop { background: #080e13a8; }
+#night-shift dialog p, #night-shift dialog label { margin-block: 0 10px; }
+#night-shift dialog h2 { margin-bottom: 10px; }
+#night-shift .ns-eyebrow { color: var(--muted-foreground, #d2bf92); }
+#night-shift .ns-decision-reason { display: block; }
+#night-shift .ns-options { display: grid; gap: 6px; margin-bottom: 10px; }
+#night-shift .ns-options .btn { text-align: left; }
+#night-shift .ns-item { color: #9fe0b2; border-color: #7fd39a88 !important; }
+#night-shift .ns-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 440px) {
+  #night-shift .ns-stage { min-height: 232px; }
+  #night-shift .ns-controls kbd { display: none; }
+}
+</style>

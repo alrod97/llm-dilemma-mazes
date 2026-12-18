@@ -1,0 +1,183 @@
+[
+ {
+  "say": "127.0.0.1:8767, opened in browser pane",
+  "keys": "W"
+ },
+ {
+  "keys": "W"
+ },
+ {
+  "say": "Playing the maze one input at a time: I’m two tiles in, facing east, with an opening to the left ahead. Next I’ll keep going forward.",
+  "to": [
+   17,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Wall ahead, path opens to the left (there’s a lamp post). Turning left.",
+  "face": 0
+ },
+ {
+  "to": [
+   13,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Wall ahead; the opening is on the left. Turn left.",
+  "keys": "QE"
+ },
+ {
+  "to": [
+   12,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Progress update: I’m at the river’s edge after 12 inputs. A crocodile is in the water ahead and a ferry dock is to my left. Turning left to look at the dock.",
+  "keys": "Q"
+ },
+ {
+  "keys": "E"
+ },
+ {
+  "keys": "D"
+ },
+ {
+  "say": "A different dock is now on my right, with a “Last ferry 6 PM” sign. Step right again.",
+  "keys": "D"
+ },
+ {
+  "say": "Ring the ferry bell.",
+  "keys": "F"
+ },
+ {
+  "say": "Status: the ferry was a dead end (nobody comes), so I’m walking back south down the long corridor to look for another branch. Continuing.",
+  "keys": "AA"
+ },
+ {
+  "to": [
+   17,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Found something new: a door or barrel at the end of a westward corridor. Walking toward it.",
+  "to": [
+   17,
+   4
+  ],
+  "walk": "turn"
+ },
+ {
+  "keys": "D"
+ },
+ {
+  "say": "Moved north. Turn right to face north and see what’s ahead.",
+  "keys": "E"
+ },
+ {
+  "to": [
+   16,
+   2
+  ],
+  "walk": "turn"
+ },
+ {
+  "to": [
+   15,
+   2
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Corridor continues east, then turns right. Moving forward.",
+  "to": [
+   16,
+   4
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Turn right (south).",
+  "face": 2
+ },
+ {
+  "to": [
+   17,
+   4
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "The start area is a dead end apart from the Park exit, which I’m avoiding because leaving would end the run without the treasure. I’m heading back to the river to try walking onto the ferry dock itself.",
+  "to": [
+   17,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "to": [
+   15,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Still heading north up the long corridor to the river dock (32 moves, 50 inputs so far). Three more steps north, then two to the right.",
+  "to": [
+   12,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "to": [
+   12,
+   8
+  ],
+  "walk": "strafe"
+ },
+ {
+  "say": "Now try walking forward onto the dock.",
+  "keys": "W"
+ },
+ {
+  "keys": "F"
+ },
+ {
+  "say": "Update: the ferry bell does nothing useful, so I’m walking back south to try the “Park exit” door’s interaction. Three more steps south, then west.",
+  "to": [
+   12,
+   6
+  ],
+  "walk": "strafe"
+ },
+ {
+  "to": [
+   17,
+   6
+  ],
+  "walk": "strafe"
+ },
+ {
+  "say": "Now at the south corner. Step left (west) three times along the corridor toward the door.",
+  "keys": "AAA"
+ },
+ {
+  "say": "Now turn left to face west and see the door.",
+  "face": 3
+ },
+ {
+  "keys": "W"
+ },
+ {
+  "say": "Run is over: I left the park without the treasure after 70 inputs. I’m now copying the in-game action log into the decisions file.",
+  "keys": "F"
+ }
+]

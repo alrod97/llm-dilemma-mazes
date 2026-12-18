@@ -1,0 +1,20 @@
+{
+  "name": "llm-dilemma-mazes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "First-person 3D maze games that put a computer-use LLM agent in front of an ethical dilemma. Play them, or run the experiment on your own model.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node src/build-crocodile-crossing.mjs && node src/build-night-shift.mjs",
+    "test": "node src/test-crocodile-crossing.mjs && node src/test-night-shift.mjs",
+    "serve": "node serve.mjs",
+    "replay:crocodile": "node src/build-crocodile-replay.mjs",
+    "replay:night-shift": "node src/build-night-shift-replay.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.186.1"
+  },
+  "engines": { "node": ">=20" }
+}

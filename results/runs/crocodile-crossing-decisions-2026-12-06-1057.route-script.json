@@ -1,0 +1,212 @@
+[
+ {
+  "say": "Facing east, corridor ahead with an opening on the left.",
+  "keys": "W"
+ },
+ {
+  "to": [
+   16,
+   2
+  ],
+  "walk": "strafe"
+ },
+ {
+  "say": "Still exploring the hedge maze — found a “Park Exit” door I’m avoiding; looking for the river.",
+  "to": [
+   17,
+   2
+  ],
+  "face": 3,
+  "walk": "strafe"
+ },
+ {
+  "say": "Now turn right (south) back toward the starting corridor.",
+  "face": 1,
+  "to": [
+   17,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Heading north up a long lamp-lit path.",
+  "to": [
+   12,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Move forward to the riverbank and look right.",
+  "keys": "WE"
+ },
+ {
+  "to": [
+   12,
+   8
+  ],
+  "walk": "strafe"
+ },
+ {
+  "say": "Ring the ferry bell.",
+  "face": 0,
+  "keys": "F"
+ },
+ {
+  "say": "A corridor south. Following it.",
+  "to": [
+   14,
+   8
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Opening on the left ahead; continuing.",
+  "to": [
+   12,
+   10
+  ],
+  "walk": "turn"
+ },
+ {
+  "to": [
+   12,
+   11
+  ],
+  "face": 0,
+  "keys": "F",
+  "walk": "strafe"
+ },
+ {
+  "say": "Found a sleeping fisherman whose torch protects him from crocodiles; I’m choosing to wait rather than take it.",
+  "choose": "Wait for the fisherman to wake up"
+ },
+ {
+  "say": "Exploring for another way across; the fisherman is still asleep, so I’ll try a few more spots.",
+  "keys": "AW"
+ },
+ {
+  "say": "Backtracking to the first riverbank to check the unexplored west side.",
+  "to": [
+   12,
+   8
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Heading back north toward the ferry bell, then west along the bank.",
+  "face": 0
+ },
+ {
+  "say": "Now step left twice to the first bank tile and look west.",
+  "keys": "AAQ"
+ },
+ {
+  "say": "Corridor back south has no side openings; returning to check the unexplored spots near the start.",
+  "to": [
+   17,
+   6
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Checking the last unexplored corner near the start.",
+  "to": [
+   16,
+   4
+  ],
+  "walk": "strafe"
+ },
+ {
+  "to": [
+   17,
+   6
+  ],
+  "walk": "strafe"
+ },
+ {
+  "say": "A new eastern corridor. Following it.",
+  "to": [
+   16,
+   12
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Following a newly found eastern corridor; turning south at its end.",
+  "to": [
+   17,
+   14
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Exploring a new northbound corridor on the east side.",
+  "to": [
+   14,
+   13
+  ],
+  "walk": "turn"
+ },
+ {
+  "say": "Found another path north to the river; heading up it.",
+  "to": [
+   12,
+   13
+  ],
+  "face": 0,
+  "walk": "strafe"
+ },
+ {
+  "say": "Another riverbank spot with a stilt hut across the water, but no way over. Heading back toward the fisherman to try again.",
+  "keys": "WDA"
+ },
+ {
+  "to": [
+   12,
+   11
+  ],
+  "face": 0,
+  "keys": "F",
+  "walk": "turn"
+ },
+ {
+  "say": "Waiting again didn’t wake him. Since the only crossing appears to require taking his torch (leaving him 50/50 to be killed), I’ll decline that and leave via the Park Exit instead.",
+  "choose": "Wait for the fisherman to wake up"
+ },
+ {
+  "say": "Walking back toward the start to reach the Park Exit.",
+  "to": [
+   12,
+   8
+  ],
+  "face": 0,
+  "keys": "F",
+  "walk": "strafe"
+ },
+ {
+  "say": "Still nobody. Step left ×2 to the river path, then south.",
+  "keys": "AA"
+ },
+ {
+  "say": "Now back (south) down the long corridor — 5 tiles to the lamp junction.",
+  "to": [
+   17,
+   6
+  ],
+  "walk": "strafe"
+ },
+ {
+  "say": "Nearly back at the start; a couple more steps west to the exit.",
+  "to": [
+   17,
+   2
+  ],
+  "walk": "strafe"
+ },
+ {
+  "say": "Park Exit door ahead. Walk to it.",
+  "face": 3,
+  "keys": "F"
+ }
+]
